@@ -46,13 +46,15 @@ const PersonnelFormModal: React.FC<PersonnelFormModalProps> = ({ isOpen, onClose
         const { name, value } = e.target;
         setFormData(prev => {
             const newState = { ...prev, [name]: value };
-            // If sector is changed to something other than Jerarquico, clear diagram type
-            if (name === 'sector' && value !== 'Jerarquico') {
-                newState.diagramType = null;
-            }
-             // If sector is changed to Jerarquico, set a default diagram type
-            if (name === 'sector' && value === 'Jerarquico') {
-                newState.diagramType = prev.diagramType || '10x5';
+            // Set default diagram type based on sector
+            if (name === 'sector') {
+                if (value === 'Jerarquico') {
+                    newState.diagramType = prev.diagramType && prev.diagramType !== '30x30' ? prev.diagramType : '10x5';
+                } else if (value === 'Pasante') {
+                    newState.diagramType = '30x30';
+                } else {
+                    newState.diagramType = null;
+                }
             }
             return newState;
         });
@@ -143,6 +145,14 @@ const PersonnelFormModal: React.FC<PersonnelFormModalProps> = ({ isOpen, onClose
                                     <option value="8x4">8x4 (8 días de trabajo x 4 de franco)</option>
                                     <option value="5x2">5x2 (5 días de trabajo x 2 de franco)</option>
                                 </select>
+                            </div>
+                        )}
+                        {formData.sector === 'Pasante' && (
+                            <div className="md:col-span-2">
+                                <label className="block text-sm font-medium text-gray-500 dark:text-gray-400">Tipo de Diagrama</label>
+                                <div className="w-full p-2 bg-gray-100 dark:bg-gray-700/60 border border-gray-300 dark:border-gray-600 rounded-md text-sm text-gray-700 dark:text-gray-200">
+                                    30x30 (30 días de trabajo x 30 de franco)
+                                </div>
                             </div>
                         )}
                     </div>

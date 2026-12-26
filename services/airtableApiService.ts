@@ -357,7 +357,7 @@ const mapToPersonnel = (record: any): Personnel => {
         dob: fields.dob || '',
         sector: fields.sector || 'Mantenimiento',
         diagramStartDate: fields.diagramStartDate,
-        diagramType: fields.diagramType,
+        diagramType: fields.diagramType || (fields.sector === 'Pasante' ? '30x30' : undefined),
         courses: fields.courses && typeof fields.courses === 'string' ? JSON.parse(fields.courses) : [],
         events: fields.events && typeof fields.events === 'string' ? JSON.parse(fields.events) : [],
     }

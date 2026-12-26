@@ -176,6 +176,9 @@ export const calculateDiagramStatus = (startDateStr: string | undefined, diagram
     } else if (diagramType === '8x4') {
         workDays = 8;
         cycleLength = 12;
+    } else if (diagramType === '30x30') {
+        workDays = 30;
+        cycleLength = 60;
     }
 
     const today = new Date();
@@ -185,7 +188,7 @@ export const calculateDiagramStatus = (startDateStr: string | undefined, diagram
     const diffTime = today.getTime() - startDate.getTime();
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
 
-    const dayInCycle = (diffDays % cycleLength) + 1;
+    const dayInCycle = (((diffDays % cycleLength) + cycleLength) % cycleLength) + 1;
 
     if (dayInCycle <= workDays) {
         return `Día ${dayInCycle} de diagrama`;
@@ -219,6 +222,9 @@ export const getDiagramDayStatus = (startDateStr: string | undefined, targetDate
     if (diagramType === '8x4') {
         workDays = 8;
         cycleLength = 12;
+    } else if (diagramType === '30x30') {
+        workDays = 30;
+        cycleLength = 60;
     }
 
     const currentTargetDate = new Date(targetDate);

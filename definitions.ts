@@ -66,4 +66,4 @@ export const YACIMIENTOS = [
 ];
 
 // FIX: Used the exported PersonnelSector type directly.
-export const PERSONNEL_SECTORS: PersonnelSector[] = ['ODS', 'Convencional', 'Mantenimiento', 'Laboratorio', 'Jerarquico'];
+export const PERSONNEL_SECTORS: PersonnelSector[] = ['ODS', 'Convencional', 'Mantenimiento', 'Laboratorio', 'Jerarquico', 'Pasante'];

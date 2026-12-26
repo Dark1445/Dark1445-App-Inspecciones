@@ -176,7 +176,8 @@ const DashboardView: React.FC<DashboardViewProps> = ({
                 }
             } else {
                 // 2. Check Diagram Status if no active event
-                const diagramStatus = getDiagramDayStatus(p.diagramStartDate, today, p.diagramType);
+                const effectiveDiagramType = p.sector === 'Pasante' ? (p.diagramType || '30x30') : p.diagramType;
+                const diagramStatus = getDiagramDayStatus(p.diagramStartDate, today, effectiveDiagramType);
                 if (diagramStatus === 'Work') {
                     workingCount++;
                 } else if (diagramStatus === 'Franco') {

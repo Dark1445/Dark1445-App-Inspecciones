@@ -82,7 +82,7 @@ export interface PersonnelCourse {
     expiryDate: string; // YYYY-MM-DD
 }
 
-export type PersonnelSector = 'ODS' | 'Convencional' | 'Mantenimiento' | 'Laboratorio' | 'Jerarquico';
+export type PersonnelSector = 'ODS' | 'Convencional' | 'Mantenimiento' | 'Laboratorio' | 'Jerarquico' | 'Pasante';
 
 export interface Personnel {
     id: string;
@@ -91,7 +91,7 @@ export interface Personnel {
     dob: string; // YYYY-MM-DD
     sector: PersonnelSector;
     diagramStartDate?: string; // YYYY-MM-DD
-    diagramType?: '10x5' | '5x2' | '8x4' | null;
+    diagramType?: '10x5' | '5x2' | '8x4' | '30x30' | null;
     courses: PersonnelCourse[];
     events: PersonnelEvent[];
 }
